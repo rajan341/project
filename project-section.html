@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Projects – Rajan</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0c10;
+    --surface: #0f1218;
+    --border: #1e2530;
+    --accent: #00e5a0;
+    --accent2: #0ff;
+    --text: #e0e6f0;
+    --muted: #5a6580;
+    --tag-bg: #131820;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 60px 24px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* subtle grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Section header */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 60px;
+    color: var(--text);
+  }
+
+  .section-title span {
+    color: var(--accent);
+  }
+
+  /* Project card */
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .project-card:nth-child(1) { animation-delay: 0.05s; }
+  .project-card:nth-child(2) { animation-delay: 0.15s; }
+  .project-card:nth-child(3) { animation-delay: 0.25s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(0,229,160,0.3);
+    transform: translateY(-2px);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  /* Card inner layout */
+  .card-inner {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    grid-template-rows: auto auto;
+    gap: 0;
+  }
+
+  /* Left: heading + description */
+  .card-left {
+    padding: 36px 36px 28px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .project-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+  }
+
+  .project-name {
+    font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text);
+  }
+
+  .project-name .highlight {
+    color: var(--accent);
+  }
+
+  .project-desc {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #8a96b0;
+    line-height: 1.75;
+    max-width: 520px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* Right: image */
+  .card-image {
+    position: relative;
+    overflow: hidden;
+    background: #080b10;
+    min-height: 220px;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.75;
+    transition: opacity 0.4s, transform 0.5s;
+    display: block;
+  }
+
+  .card-image .img-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .img-placeholder svg {
+    opacity: 0.3;
+  }
+
+  .project-card:hover .card-image img {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+
+  /* Image overlay badge */
+  .img-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid rgba(0,229,160,0.25);
+    backdrop-filter: blur(8px);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* Bottom: document strip */
+  .card-doc-strip {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 36px;
+    background: rgba(0,0,0,0.2);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .doc-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .doc-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .doc-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .doc-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .doc-size {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .doc-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 20px;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    text-transform: uppercase;
+  }
+
+  .btn-view:hover {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .btn-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 20px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    text-transform: uppercase;
+  }
+
+  .btn-github:hover {
+    border-color: #aaa;
+    color: var(--text);
+  }
+
+  /* responsive */
+  @media (max-width: 720px) {
+    .card-inner {
+      grid-template-columns: 1fr;
+    }
+    .card-left {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px 24px;
+    }
+    .card-image {
+      min-height: 180px;
+    }
+    .card-doc-strip {
+      padding: 14px 24px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <p class="section-label">// selected work</p>
+  <h1 class="section-title">My <span>Projects</span></h1>
+
+  <!-- ─── PROJECT 1 ─── -->
+  <article class="project-card">
+    <div class="card-inner">
+
+      <div class="card-left">
+        <span class="project-number">PROJECT_01</span>
+        <h2 class="project-name">WiFi Threat Intelligence <span class="highlight">Node</span></h2>
+        <p class="project-desc">
+          A standalone ESP32-based hardware security monitor that detects deauth attacks
+          via promiscuous mode sniffing, identifies Evil Twin / rogue APs, hosts an IoT
+          honeypot with SPIFFS logging, and exposes a local HTTP dashboard with
+          MQTT &amp; Telegram alerting — all without cloud dependency.
+        </p>
+        <div class="tag-row">
+          <span class="tag">ESP32</span>
+          <span class="tag">FreeRTOS</span>
+          <span class="tag">802.11 Sniffer</span>
+          <span class="tag">MQTT</span>
+          <span class="tag">IoT Security</span>
+        </div>
+      </div>
+
+      <div class="card-image">
+        <!-- Replace src with your actual project image -->
+        <div class="img-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+          PROJECT IMAGE
+        </div>
+        <span class="img-badge">Hardware Security</span>
+      </div>
+
+      <div class="card-doc-strip">
+        <div class="doc-info">
+          <div class="doc-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5a0" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="doc-meta">
+            <span class="doc-name">WTIN_Documentation.pdf</span>
+            <span class="doc-size">Project Report · PDF</span>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <a href="#" class="btn-github">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="#" class="btn-view">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Open Docs
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- ─── PROJECT 2 ─── -->
+  <article class="project-card">
+    <div class="card-inner">
+
+      <div class="card-left">
+        <span class="project-number">PROJECT_02</span>
+        <h2 class="project-name">ESP32 Power <span class="highlight">Monitoring System</span></h2>
+        <p class="project-desc">
+          Real-time AC/DC power monitoring using ACS712 current sensor and LM358-based
+          voltage divider with RMS computation, SH1106 OLED display via u8g2, WiFi &amp;
+          BT disabled for ADC noise reduction, and a custom calibration pipeline
+          with NVS persistent storage.
+        </p>
+        <div class="tag-row">
+          <span class="tag">ESP-IDF</span>
+          <span class="tag">ACS712</span>
+          <span class="tag">SH1106 OLED</span>
+          <span class="tag">ADC</span>
+          <span class="tag">I2C</span>
+        </div>
+      </div>
+
+      <div class="card-image">
+        <div class="img-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          PROJECT IMAGE
+        </div>
+        <span class="img-badge">Embedded Systems</span>
+      </div>
+
+      <div class="card-doc-strip">
+        <div class="doc-info">
+          <div class="doc-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5a0" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="doc-meta">
+            <span class="doc-name">PowerMonitor_Report.pdf</span>
+            <span class="doc-size">Project Report · PDF</span>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <a href="https://github.com/rajan341/ESP32-Power-Monitoring--System" target="_blank" class="btn-github">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="#" class="btn-view">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Open Docs
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+
+  <!-- ─── PROJECT 3 ─── -->
+  <article class="project-card">
+    <div class="card-inner">
+
+      <div class="card-left">
+        <span class="project-number">PROJECT_03</span>
+        <h2 class="project-name">Adjustable Linear <span class="highlight">Bench PSU</span></h2>
+        <p class="project-desc">
+          Custom-built variable bench power supply using LM358 op-amp with parallel
+          MOSFETs for current handling. Output range 1.5V–15V at up to 5A from a
+          12-0-12V center-tapped transformer. Features STPS2045CT Schottky rectifier
+          and manual fine-tune voltage control.
+        </p>
+        <div class="tag-row">
+          <span class="tag">LM358</span>
+          <span class="tag">Power Electronics</span>
+          <span class="tag">MOSFET</span>
+          <span class="tag">Hardware</span>
+        </div>
+      </div>
+
+      <div class="card-image">
+        <div class="img-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          PROJECT IMAGE
+        </div>
+        <span class="img-badge">Electronics</span>
+      </div>
+
+      <div class="card-doc-strip">
+        <div class="doc-info">
+          <div class="doc-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00e5a0" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="doc-meta">
+            <span class="doc-name">BenchPSU_Schematic.pdf</span>
+            <span class="doc-size">Circuit Docs · PDF</span>
+          </div>
+        </div>
+        <div class="doc-actions">
+          <a href="#" class="btn-github">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="#" class="btn-view">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Open Docs
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </article>
+
+</div>
+</body>
+</html>
